@@ -1,0 +1,16 @@
+# Maven
+target/
+
+# VS Code
+.vscode/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# Java
+*.class
+
+# Logs
+*.log
