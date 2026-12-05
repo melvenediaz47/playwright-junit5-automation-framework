@@ -1,0 +1,8 @@
+{
+  "txtUsername": "//input[@name='username']",
+  "txtPassword": "//input[@type='password']",
+  "btnLogin": "//button[@type='submit']",
+  "invalidCredError": "//div[@class='oxd-alert oxd-alert--error' and @role='alert']",
+  "requiredUsernameField": "//input[@name='username']/parent::div/following-sibling::span[normalize-space()='Required']",
+  "requiredPasswordField": "//input[@name='password']/parent::div/following-sibling::span[normalize-space()='Required']"
+}
