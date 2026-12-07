@@ -1,0 +1,15 @@
+{
+    "validUser": {
+      "username": "Admin",
+      "password": "admin123"
+  },
+    "invalidCredentials": {
+      "username": "addamin",
+      "password": "admin1235"
+  },
+    "blankCredentials": {
+      "username": "",
+      "password": ""
+  }
+
+}

@@ -17,13 +17,14 @@ public class PlaywrightFactory {
 
         if (page == null) {
             
+            boolean headless = ConfigReader.getBooleanProperty("headless");
+           
             playwright = Playwright.create();
             BrowserType.LaunchOptions options = new BrowserType.LaunchOptions();
 
-            browser = playwright.chromium().launch(new BrowserType.LaunchOptions());
-
-            boolean headless = ConfigReader.getBooleanProperty("headless");
             options.setHeadless(headless);
+
+            browser = playwright.chromium().launch(options);
 
             page = browser.newPage();
         }

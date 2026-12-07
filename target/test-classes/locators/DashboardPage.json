@@ -1,0 +1,3 @@
+{
+  "lblDashboard": "//h6[normalize-space()='Dashboard']"
+}
