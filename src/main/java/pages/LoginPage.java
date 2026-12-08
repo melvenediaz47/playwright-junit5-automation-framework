@@ -33,18 +33,22 @@ public class LoginPage {
     }
 
     public boolean isInvalidCredErrorDisplayed() {
+        page.locator(invalidCredMsgLocator).waitFor();
         return page.locator(invalidCredMsgLocator).isVisible();
     }
 
     public boolean isRequiredUsernameErrorDisplayed() {
+        page.locator(requiredUsernameLocator).waitFor();
         return page.locator(requiredUsernameLocator).isVisible();
     }
 
     public boolean isRequiredPasswordErrorDisplayed() {
+        page.locator(requiredPasswordLocator).waitFor();
         return page.locator(requiredPasswordLocator).isVisible();
     }
 
     public boolean isDashboardDisplayed() {
+        page.locator(dashboardLocator).waitFor();
        return page.locator(dashboardLocator).isVisible();
     }
 
