@@ -2,7 +2,6 @@ package TestCases;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -13,9 +12,8 @@ import utils.ConfigReader;
 import utils.PlaywrightFactory;
 import utils.TestDataReader;
 
-public class LoginTest {
+public class LoginTest extends BaseTest {
 
-    private Page page;
     private LoginPage loginPage;
     private final String validUsername = TestDataReader.getTestData("LoginData", "validUser", "username");
     private final String validPassword = TestDataReader.getTestData("LoginData", "validUser", "password");
@@ -26,10 +24,8 @@ public class LoginTest {
 
 
     @BeforeEach
-    public void setup() {
+    public void initializePage() {
 
-        page = PlaywrightFactory.getPage();
-        page.navigate(ConfigReader.getProperty("baseURL"));
         loginPage = new LoginPage(page);
 
     }
@@ -102,14 +98,6 @@ public class LoginTest {
         loginPage.clickLoginBtn();
         assertTrue(loginPage.isRequiredUsernameErrorDisplayed());
         assertTrue(loginPage.isRequiredPasswordErrorDisplayed());
-
-    }
-
-    @AfterEach
-    public void tearDown() {
-
-        PlaywrightFactory.closeBrowser();
-        
 
     }
 }
