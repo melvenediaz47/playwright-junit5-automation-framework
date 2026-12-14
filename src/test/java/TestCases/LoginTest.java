@@ -4,14 +4,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import com.microsoft.playwright.Page;
+import org.junit.jupiter.api.extension.ExtendWith;
 
 import pages.LoginPage;
-import utils.ConfigReader;
-import utils.PlaywrightFactory;
+import utils.ScreenshotListener;
 import utils.TestDataReader;
 
+@ExtendWith(ScreenshotListener.class)
 public class LoginTest extends BaseTest {
 
     private LoginPage loginPage;
@@ -100,4 +99,11 @@ public class LoginTest extends BaseTest {
         assertTrue(loginPage.isRequiredPasswordErrorDisplayed());
 
     }
+    @Test
+    public void allureScreenshotTest() {
+
+    page.setContent("<h1>Screenshot Test</h1>");
+
+    assertTrue(false);
+}
 }

@@ -1,0 +1,5 @@
+utils\ConfigReader.class
+utils\TestDataReader.class
+pages\LoginPage.class
+utils\LocatorReader.class
+utils\PlaywrightFactory.class

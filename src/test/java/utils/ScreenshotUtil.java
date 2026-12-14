@@ -9,13 +9,23 @@ public class ScreenshotUtil {
 
     public static void attachScreenshot(Page page) {
 
-        byte[] screenshot =
-                page.screenshot();
+    System.out.println("Inside ScreenshotUtil");
 
-        Allure.addAttachment(
-                "Failure Screenshot",
-                "image/png",
-                new ByteArrayInputStream(screenshot),
-                ".png");
-    }
+    byte[] screenshot =
+            page.screenshot();
+
+    System.out.println(
+            "Screenshot Length = "
+                    + screenshot.length);
+
+    Allure.addAttachment(
+            "Failure Screenshot",
+            "image/png",
+            new ByteArrayInputStream(
+                    screenshot),
+            ".png");
+
+    System.out.println(
+            "Attachment Added To Allure");
+    }   
 }
