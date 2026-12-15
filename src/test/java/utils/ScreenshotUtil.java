@@ -18,12 +18,12 @@ public class ScreenshotUtil {
             "Screenshot Length = "
                     + screenshot.length);
 
-    Allure.addAttachment(
-            "Failure Screenshot",
-            "image/png",
-            new ByteArrayInputStream(
-                    screenshot),
-            ".png");
+     Allure.addAttachment(
+             "Failure Screenshot",
+             "image/png",
+             new ByteArrayInputStream(
+                     screenshot),
+             ".png");
 
     System.out.println(
             "Attachment Added To Allure");

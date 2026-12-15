@@ -35,7 +35,8 @@ public class LoginTest extends BaseTest {
         loginPage.enterUsername(validUsername);
         loginPage.enterPassword(validPassword);
         loginPage.clickLoginBtn();
-        assertTrue(loginPage.isDashboardDisplayed());
+        //assertTrue(loginPage.isDashboardDisplayed());
+        assertTrue(false);
 
     }
 
@@ -99,11 +100,4 @@ public class LoginTest extends BaseTest {
         assertTrue(loginPage.isRequiredPasswordErrorDisplayed());
 
     }
-    @Test
-    public void allureScreenshotTest() {
-
-    page.setContent("<h1>Screenshot Test</h1>");
-
-    assertTrue(false);
-}
 }

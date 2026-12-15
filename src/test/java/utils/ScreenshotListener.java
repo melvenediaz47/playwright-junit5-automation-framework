@@ -18,15 +18,8 @@ public class ScreenshotListener implements TestWatcher {
             "Test Failed: "
             + context.getDisplayName());
 
-    System.out.println(
-            "Taking Screenshot...");
-
     ScreenshotUtil.attachScreenshot(
             BaseTest.getPage());
-
-    System.out.println(
-            "Screenshot Attached");
-
     
     }
 
