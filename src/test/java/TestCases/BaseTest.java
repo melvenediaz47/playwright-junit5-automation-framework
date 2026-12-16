@@ -8,9 +8,6 @@ import com.microsoft.playwright.options.WaitUntilState;
 
 import utils.ConfigReader;
 import utils.PlaywrightFactory;
-import utils.ScreenshotListener;
-
-import org.junit.jupiter.api.extension.ExtendWith;
 
 public class BaseTest {
 

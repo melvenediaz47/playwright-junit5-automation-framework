@@ -1,5 +1,7 @@
 package utils;
 
+import java.util.Arrays;
+
 import com.microsoft.playwright.*;
 
 public class PlaywrightFactory {
@@ -18,15 +20,27 @@ public class PlaywrightFactory {
         if (page == null) {
             
             boolean headless = ConfigReader.getBooleanProperty("headless");
+            boolean maximize = ConfigReader.getBooleanProperty("maximize");
            
             playwright = Playwright.create();
             BrowserType.LaunchOptions options = new BrowserType.LaunchOptions();
 
             options.setHeadless(headless);
 
+            if (maximize) {
+                    options.setArgs(Arrays.asList("--start-maximized"));
+            } 
+
             browser = playwright.chromium().launch(options);
 
-            page = browser.newPage();
+            if (maximize) {
+                context = browser.newContext(new Browser.NewContextOptions().setViewportSize(null));
+            } else {
+                context = browser.newContext();
+            }
+
+            page = context.newPage();
+
         }
 
         return page;
@@ -34,14 +48,20 @@ public class PlaywrightFactory {
 
     public static void closeBrowser() {
 
-        if(browser != null) {
+        if (context != null) {
+            context.close();
+        }
+
+        if (browser != null) {
             browser.close();
         }
 
-        if(playwright != null) {
+        if (playwright != null) {
             playwright.close();
         }
 
         page = null;
+        context = null;
+
     }
 }
