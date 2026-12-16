@@ -35,9 +35,7 @@ public class LoginTest extends BaseTest {
         loginPage.enterUsername(validUsername);
         loginPage.enterPassword(validPassword);
         loginPage.clickLoginBtn();
-        //assertTrue(loginPage.isDashboardDisplayed());
-        assertTrue(false);
-
+        assertTrue(loginPage.isDashboardDisplayed());
     }
 
     @Test

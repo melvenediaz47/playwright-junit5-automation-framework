@@ -1,31 +1,22 @@
 package utils;
 
 import org.junit.jupiter.api.extension.ExtensionContext;
-import org.junit.jupiter.api.extension.TestWatcher;
+import org.junit.jupiter.api.extension.TestExecutionExceptionHandler;
 
 import TestCases.BaseTest;
 
-
-
-public class ScreenshotListener implements TestWatcher {
+public class ScreenshotListener
+        implements TestExecutionExceptionHandler {
 
     @Override
-    public void testFailed(
+    public void handleTestExecutionException(
             ExtensionContext context,
-            Throwable cause) {
+            Throwable throwable)
+            throws Throwable {
 
- System.out.println(
-            "Test Failed: "
-            + context.getDisplayName());
+        ScreenshotUtil.attachScreenshot(
+                BaseTest.getPage());
 
-    ScreenshotUtil.attachScreenshot(
-            BaseTest.getPage());
-    
+        throw throwable;
     }
-
-    public ScreenshotListener() {
-
-    System.out.println(
-            "ScreenshotListener Created");
-}
 }

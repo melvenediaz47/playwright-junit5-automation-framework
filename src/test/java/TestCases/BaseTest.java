@@ -12,11 +12,9 @@ import utils.ScreenshotListener;
 
 import org.junit.jupiter.api.extension.ExtendWith;
 
-//@ExtendWith(ScreenshotListener.class)
 public class BaseTest {
 
     protected static Page page;
-
 
 
     @BeforeEach
@@ -36,8 +34,8 @@ public class BaseTest {
     
     }
 
-public static Page getPage() {
+    public static Page getPage() {
         return page;
-}
+    }
     
 }
