@@ -40,11 +40,15 @@ playwright-junit5-automation-framework
 │   │
 │   └── test
 │       ├── java
-│       │   └── TestCases
-│       │       ├── BaseTest.java
-│       │       └── LoginTest.java
-│       │
+│       │   ├── TestCases
+│       │   │     ├── BaseTest.java
+│       │   │     └── LoginTest.java
+│       │   └── utils
+│       │       ├── ScreenshotListener.java
+│       │       └── ScreenshotUtil.java
+│       │ 
 │       └── resources
+│           ├── allure.properties
 │           ├── config.properties
 │           ├── locators
 │           │   ├── DashboardPage.json
@@ -61,6 +65,11 @@ playwright-junit5-automation-framework
 - LocatorReader
 - TestDataReader
 - PlaywrightFactory
+
+### Test Utilities
+
+- ScreenshotListener
+- ScreenshotUtil
 
 ### Test Framework
 
@@ -120,15 +129,24 @@ Run a specific test class:
 mvn -Dtest=LoginTest test
 ```
 
+## Current Features
+
+✅ Playwright + JUnit 5 Framework
+✅ Page Object Model (POM)
+✅ JSON-Based Locator Management
+✅ JSON-Based Test Data Management
+✅ Allure Reporting
+✅ Screenshots on Failed Tests
+
 ## Future Enhancements
 
-- Allure Reporting
-- Screenshots on Failure
 - Test Tags
 - API Testing
 - GitHub Actions CI/CD
 - Parallel Execution
+- Video Recording for Test Evidence
 - Additional Page Objects and Test Scenarios
+- Cross-Browser Execution (Chrome, Firefox, Edge)
 
 ## Learning Goals
 
